@@ -64,7 +64,7 @@ const fmtDate = (iso, months) => {
   return `${d} ${months[m - 1]} ${y}`;
 };
 
-function head({ lang, title, description, url, ogImage, root, alternates, jsonLd, type }) {
+export function head({ lang, title, description, url, ogImage, root, alternates, jsonLd, type }) {
   const alt = alternates.length > 1
     ? [...alternates.map(a => `<link rel="alternate" hreflang="${a.code}" href="${a.url}">`),
        `<link rel="alternate" hreflang="x-default" href="${(alternates.find(a => a.code === 'az') || alternates[0]).url}">`].join('\n  ')

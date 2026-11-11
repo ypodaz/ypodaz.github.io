@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../src/js/config.js';
 import { studioPrice, reelsPrice, EDIT } from '../src/js/pricing.js';
 import { hasPublishedBlog } from './render-blog.mjs';
+import { LEGAL_LABELS } from './render-legal.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(ROOT, 'src');
@@ -102,6 +103,12 @@ export function renderPages() {
       LD_JSON: ldJson,
       // Footer-də kiçik "Bloq" linki: yalnız bu dildə açılmış yazı varsa (scripts/render-blog.mjs)
       BLOG_LINK: hasPublishedBlog(l.code, { drafts: process.env.BLOG_DRAFTS === '1' }) ? ` <a class="foot-blog" href="blog/">${t.blog.nav}</a>` : '',
+      // Footer-də kiçik hüquqi linklər: az/en öz dilində, ru en versiyasına yönəlir
+      LEGAL_LINKS: (() => {
+        const lab = LEGAL_LABELS[l.code] || LEGAL_LABELS.en;
+        const base = LEGAL_LABELS[l.code] ? '' : '../en/';
+        return ` <a class="foot-blog" href="${base}privacy/">${lab.privacy}</a> <a class="foot-blog" href="${base}data-deletion/">${lab.deletion}</a>`;
+      })(),
       RUNTIME_JSON: JSON.stringify(runtime).replace(/</g, '\\u003c'),
       AZ_CURRENT: l.code === 'az' ? 'aria-current="true"' : '',
       EN_CURRENT: l.code === 'en' ? 'aria-current="true"' : '',

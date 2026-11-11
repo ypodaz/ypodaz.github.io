@@ -3,11 +3,13 @@ import { resolve, relative } from 'node:path';
 import { renderPages } from './scripts/render-pages.mjs';
 import { sitemapXml, robotsTxt } from './scripts/seo-files.mjs';
 import { renderBlog } from './scripts/render-blog.mjs';
+import { renderLegal } from './scripts/render-legal.mjs';
 
 // Bloq: yalnız tarixi gəlmiş yazılar (Bakı vaxtı). BLOG_DRAFTS=1 → hamısı (lokal baxış üçün).
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 const BLOG_OPTS = { siteUrl: SITE_URL, drafts: process.env.BLOG_DRAFTS === '1' };
 const blog = renderBlog(BLOG_OPTS);
+const legal = renderLegal({ siteUrl: SITE_URL });
 
 // Template və tərcümələr dəyişəndə 3 dil səhifəsini yenidən yaradır
 function i18nPages() {
@@ -41,7 +43,7 @@ function lazyChunks() {
       order: 'post',
       handler(html, { bundle, filename }) {
         // Bloq səhifələrində animasiya skripti yoxdur
-        if (!bundle || filename.includes('/blog/')) return html;
+        if (!bundle || filename.includes('/blog/') || filename.includes('/privacy/') || filename.includes('/data-deletion/')) return html;
         const chunks = Object.values(bundle).filter(c => c.type === 'chunk');
         const seen = new Set();
         const out = [];
@@ -70,7 +72,7 @@ function seoFiles() {
     apply: 'build',
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(SITE_URL) });
-      if (SITE_URL) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(SITE_URL, blog.urls) });
+      if (SITE_URL) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(SITE_URL, [...blog.urls, ...legal.urls]) });
     },
   };
 }
@@ -90,7 +92,7 @@ export default defineConfig({
         az: resolve('src/index.html'),
         en: resolve('src/en/index.html'),
         ru: resolve('src/ru/index.html'),
-        ...Object.fromEntries(blog.pages.map(p => [p.name, p.file])),
+        ...Object.fromEntries([...blog.pages, ...legal.pages].map(p => [p.name, p.file])),
       },
     },
   },

@@ -4,6 +4,8 @@ dist/
 # scripts/render-pages.mjs bu faylları src/template.html + src/i18n/*.json-dan yaradır
 src/index.html
 src/en/
+src/privacy/
+src/data-deletion/
 src/ru/
 
 # Daxili sənədlər: yalnız lokal saxlanır, açıq repoya düşmür
