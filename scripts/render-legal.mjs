@@ -40,7 +40,7 @@ const TEXT = {
 <p>Y Pod Bakıda podkast və video studiyasıdır. Ünvanımız: Zaur Nudirəliyev küçəsi, 34A, Bakı. Əlaqə: WhatsApp və telefon <a href="tel:+994555303532">${PHONE}</a>, Instagram <a href="${IG}" target="_blank" rel="noopener">@ypod.az</a>.</p>
 
 <h2>Hansı məlumatı alırıq</h2>
-<p>Yalnız bizə özünüzün yazdığı məlumatı:</p>
+<p>Bizə yazdığınız və ya müştərimiz kimi verdiyiniz məlumatı:</p>
 <ul>
   <li>WhatsApp, Instagram (birbaşa mesajlar və kommentlər) və YouTube kommentlərində bizə yazdığınız mesajlar;</li>
   <li>adınız və ya istifadəçi adınız;</li>
@@ -54,7 +54,7 @@ const TEXT = {
   <li>çəkilişi rezerv etmək;</li>
   <li>xidməti göstərmək.</li>
 </ul>
-<p>Cavab qaralamalarını hazırlamaq üçün süni intellekt xidmətindən (Google Gemini) istifadə edirik. Hər cavab sizə göndərilməzdən əvvəl əməkdaşımız tərəfindən oxunub yoxlanılır.</p>
+<p>Cavab qaralamalarını hazırlamaq üçün süni intellekt xidmətindən (Google Gemini) istifadə edirik. Bu cavablar əməkdaşlarımızın nəzarəti altındadır, qərarları isə insanlar verir.</p>
 
 <h2>Harada saxlanılır</h2>
 <p>Məlumat bulud serverlərində (hosting provayderində) saxlanılır və yalnız xidməti göstərmək üçün istifadə olunur. Məlumatınızı satmırıq və reklam üçün üçüncü tərəflərə ötürmürük.</p>
@@ -89,7 +89,7 @@ const TEXT = {
 <p>Bizə yazdığınız mesajlar, adınız və ya istifadəçi adınız, telefon nömrəniz və rezervasiya məlumatınız silinir.</p>
 
 <h2>Nə qədər vaxt çəkir</h2>
-<p>Sorğunu aldıqdan sonra 30 gün ərzində məlumatınızı silirik və bunu sizə bildiririk.</p>
+<p>Sorğunu aldıqdan sonra 30 gün ərzində məlumatınızı silirik.</p>
 
 <p>Məlumatın necə istifadə olunduğu haqqında ətraflı: <a href="../privacy/">Məxfilik siyasəti</a>.</p>`,
     },
@@ -113,7 +113,7 @@ const TEXT = {
 <p>Y Pod is a podcast and video studio in Baku, Azerbaijan. Address: Zaur Nudiraliyev street 34A, Baku. Contact: WhatsApp and phone <a href="tel:+994555303532">${PHONE}</a> (+994 55 530 35 32), Instagram <a href="${IG}" target="_blank" rel="noopener">@ypod.az</a>.</p>
 
 <h2>What information we receive</h2>
-<p>Only what you send to us yourself:</p>
+<p>Information you send to us or give us as our client:</p>
 <ul>
   <li>messages you write to us on WhatsApp, Instagram (direct messages and comments) and in YouTube comments;</li>
   <li>your name or username;</li>
@@ -127,7 +127,7 @@ const TEXT = {
   <li>booking a shoot;</li>
   <li>providing our service.</li>
 </ul>
-<p>We use an artificial intelligence service (Google Gemini) to prepare draft replies. Every reply is read and checked by a member of our team before it is sent to you.</p>
+<p>We use an artificial intelligence service (Google Gemini) to prepare draft replies. Our team oversees these replies, and decisions are made by people.</p>
 
 <h2>Where it is stored</h2>
 <p>The information is stored on cloud servers (a hosting provider) and is used only to provide our service. We do not sell your information and we do not pass it to third parties for advertising.</p>
@@ -162,7 +162,7 @@ const TEXT = {
 <p>The messages you sent us, your name or username, your phone number and your booking details.</p>
 
 <h2>How long it takes</h2>
-<p>We delete your information within 30 days after receiving your request and let you know when it is done.</p>
+<p>We delete your information within 30 days after receiving your request.</p>
 
 <p>For more about how information is used, see the <a href="../privacy/">Privacy Policy</a>.</p>`,
     },
