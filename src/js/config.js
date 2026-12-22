@@ -3,6 +3,9 @@ export const CONFIG = {
   phone: '+994555303532',
   waNumber: '994555303532',
 
+  // Google Analytics 4 ölçmə kodu ('G-…'). null → sayğac yüklənmir (src/js/analytics.js)
+  ga4Id: 'G-NRVV2DRGXD',
+
   // Studiyanın yeri. Ünvan mətni i18n-dədir (contact.address).
   coords: { lat: 40.411221, lng: 49.857947 },
   // Google Business profili yaradılanda onun linkini bura yaz

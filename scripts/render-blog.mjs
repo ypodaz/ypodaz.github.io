@@ -96,6 +96,7 @@ export function head({ lang, title, description, url, ogImage, root, alternates,
   <link rel="preload" as="font" type="font/woff2" href="${root}assets/fonts/manrope-lat.woff2" crossorigin>
   <link rel="stylesheet" href="${root}styles/main.css">
   <link rel="stylesheet" href="${root}styles/blog.css">
+  <script type="module" src="${root}js/analytics.js"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 </head>`;
 }

@@ -9,7 +9,7 @@ import { head } from './render-blog.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(ROOT, 'src');
 
-const UPDATED = '2026-11-12';
+const UPDATED = '2026-12-22';
 const PHONE = '055 530 35 32';
 const WA = 'https://wa.me/994555303532';
 const IG = 'https://www.instagram.com/ypod.az/';
@@ -57,7 +57,10 @@ const TEXT = {
 <p>Cavab qaralamalarını hazırlamaq üçün süni intellekt xidmətindən (Google Gemini) istifadə edirik. Bu cavablar əməkdaşlarımızın nəzarəti altındadır, qərarları isə insanlar verir.</p>
 
 <h2>Harada saxlanılır</h2>
-<p>Məlumat bulud serverlərində (hosting provayderində) saxlanılır və yalnız xidməti göstərmək üçün istifadə olunur. Məlumatınızı satmırıq və reklam üçün üçüncü tərəflərə ötürmürük.</p>
+<p>Məlumat bulud serverlərində (hosting provayderində) saxlanılır və yalnız xidməti göstərmək üçün istifadə olunur. Mesajlarınızı və əlaqə məlumatlarınızı satmırıq və reklam üçün üçüncü tərəflərə ötürmürük.</p>
+
+<h2>Saytın statistikası</h2>
+<p>Saytda Google Analytics işləyir. O, hansı səhifələrə baxıldığını, sayta haradan gəlindiyini və əlaqə düymələrinin basılıb-basılmadığını göstərir. Bununla saytı yaxşılaşdırır və reklamlarımızın nəticəsini ölçürük. Google Analytics bunun üçün brauzerinizdə kuki (cookie) saxlayır, brauzerin ayarlarından onu silə və ya bağlaya bilərsiniz. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google bu məlumatdan necə istifadə edir</a>.</p>
 
 <h2>Nə qədər saxlayırıq</h2>
 <p>Xidmət üçün lazım olan müddət ərzində, siz silinməsini istəyənə qədər.</p>
@@ -130,7 +133,10 @@ const TEXT = {
 <p>We use an artificial intelligence service (Google Gemini) to prepare draft replies. Our team oversees these replies, and decisions are made by people.</p>
 
 <h2>Where it is stored</h2>
-<p>The information is stored on cloud servers (a hosting provider) and is used only to provide our service. We do not sell your information and we do not pass it to third parties for advertising.</p>
+<p>The information is stored on cloud servers (a hosting provider) and is used only to provide our service. We do not sell your messages or contact details and we do not pass them to third parties for advertising.</p>
+
+<h2>Site statistics</h2>
+<p>This site uses Google Analytics. It shows which pages are viewed, where visitors come from and whether the contact buttons are clicked. We use this to improve the site and to measure the results of our ads. Google Analytics stores cookies in your browser for this; you can delete or block them in your browser settings. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this information</a>.</p>
 
 <h2>How long we keep it</h2>
 <p>For as long as it is needed to provide our service, until you ask us to delete it.</p>
