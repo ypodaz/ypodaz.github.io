@@ -27,6 +27,30 @@
 .bk-row:has(select:focus-visible)::before { content: ""; position: absolute; inset: 0 -10px; border: 2px solid var(--c-violet); border-radius: 8px; pointer-events: none; }
 .bk-row option { background: var(--c-card); color: var(--c-cream); }
 
+/* Kompüterdə siyahı sətrin altında, səhifənin öz üslubunda açılır. Telefonda və bunu tanımayan brauzerdə cihazın öz siyahısı qalır. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    .bk-row select, .bk-row select::picker(select) { appearance: base-select; }
+    .bk-row select { display: flex; align-items: center; justify-content: flex-end; }
+    .bk-row select::picker-icon { display: none; }
+    .bk-row:has(select:open)::after { top: 26px; transform: rotate(225deg); }
+    .bk-row select::picker(select) {
+      position-area: block-end span-inline-start; position-try-order: normal; position-try-fallbacks: flip-block;
+      min-width: 240px; max-height: min(296px, 45dvh); margin: 6px 0; padding: 6px;
+      border: 1px solid var(--c-line-2); border-radius: 14px; background: var(--c-card);
+      scrollbar-width: thin; scrollbar-color: var(--c-line-2) transparent;
+      opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete, overlay 150ms allow-discrete;
+    }
+    .bk-row select:open::picker(select) { opacity: 1; }
+    @starting-style { .bk-row select:open::picker(select) { opacity: 0; } }
+    .bk-row option { min-height: 44px; padding: 0 12px; border-radius: 8px; background: none; font-weight: 500; text-align: left; white-space: nowrap; }
+    .bk-row option:hover, .bk-row option:focus-visible { background: var(--c-line); outline: none; }
+    .bk-row option:checked { color: var(--c-violet); font-weight: 700; }
+    .bk-row option::checkmark { order: 1; margin-left: auto; }
+    .bk-row option[value=""] { display: none; }
+  }
+}
+
 /* Qiymət siyahının son sətridir */
 .bk-price { padding: 18px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 15px; line-height: 1.4; }
 .bk-price [data-sum] { text-wrap: balance; }
