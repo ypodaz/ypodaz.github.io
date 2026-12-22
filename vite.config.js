@@ -11,7 +11,7 @@ const BLOG_OPTS = { siteUrl: SITE_URL, drafts: process.env.BLOG_DRAFTS === '1' }
 const blog = renderBlog(BLOG_OPTS);
 const legal = renderLegal({ siteUrl: SITE_URL });
 
-// Template və tərcümələr dəyişəndə 3 dil səhifəsini yenidən yaradır
+// Template və tərcümələr dəyişəndə dil səhifələrini yenidən yaradır
 function i18nPages() {
   return {
     name: 'ypod-i18n-pages',
@@ -92,6 +92,7 @@ export default defineConfig({
         az: resolve('src/index.html'),
         en: resolve('src/en/index.html'),
         ru: resolve('src/ru/index.html'),
+        tr: resolve('src/tr/index.html'),
         ...Object.fromEntries([...blog.pages, ...legal.pages].map(p => [p.name, p.file])),
       },
     },

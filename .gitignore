@@ -7,6 +7,7 @@ src/en/
 src/privacy/
 src/data-deletion/
 src/ru/
+src/tr/
 
 # Daxili sənədlər: yalnız lokal saxlanır, açıq repoya düşmür
 CLAUDE.md

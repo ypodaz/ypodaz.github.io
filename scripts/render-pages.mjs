@@ -1,4 +1,4 @@
-// src/template.html + src/i18n/{az,en,ru}.json → src/index.html, src/en/index.html, src/ru/index.html
+// src/template.html + src/i18n/{az,en,ru,tr}.json → src/index.html, src/en/index.html, src/ru/index.html, src/tr/index.html
 // Yaradılan səhifələri əl ilə redaktə etmə: template-i və ya JSON-u dəyiş.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -19,6 +19,7 @@ export const LANGS = [
   { code: 'az', dir: '', root: './' },
   { code: 'en', dir: 'en/', root: '../' },
   { code: 'ru', dir: 'ru/', root: '../' },
+  { code: 'tr', dir: 'tr/', root: '../' },
 ];
 
 // JS-in işləmə vaxtında lazım olan açarlar (WhatsApp mətnləri, kamera adları)
@@ -98,12 +99,13 @@ export function renderPages() {
       LANG_AZ: l.root,
       LANG_EN: l.root + 'en/',
       LANG_RU: l.root + 'ru/',
+      LANG_TR: l.root + 'tr/',
       ALTERNATES: alternates,
       SOCIAL: social,
       LD_JSON: ldJson,
       // Footer-də kiçik "Bloq" linki: yalnız bu dildə açılmış yazı varsa (scripts/render-blog.mjs)
       BLOG_LINK: hasPublishedBlog(l.code, { drafts: process.env.BLOG_DRAFTS === '1' }) ? ` <a class="foot-blog" href="blog/">${t.blog.nav}</a>` : '',
-      // Footer-də kiçik hüquqi linklər: az/en öz dilində, ru en versiyasına yönəlir
+      // Footer-də kiçik hüquqi linklər: az/en öz dilində, ru və tr en versiyasına yönəlir
       LEGAL_LINKS: (() => {
         const lab = LEGAL_LABELS[l.code] || LEGAL_LABELS.en;
         const base = LEGAL_LABELS[l.code] ? '' : '../en/';
@@ -113,6 +115,7 @@ export function renderPages() {
       AZ_CURRENT: l.code === 'az' ? 'aria-current="true"' : '',
       EN_CURRENT: l.code === 'en' ? 'aria-current="true"' : '',
       RU_CURRENT: l.code === 'ru' ? 'aria-current="true"' : '',
+      TR_CURRENT: l.code === 'tr' ? 'aria-current="true"' : '',
     };
 
     const html = template
@@ -138,5 +141,5 @@ export function renderPages() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   renderPages();
-  console.log('Səhifələr yaradıldı: src/index.html, src/en/index.html, src/ru/index.html');
+  console.log('Səhifələr yaradıldı: src/index.html, src/en/index.html, src/ru/index.html, src/tr/index.html');
 }

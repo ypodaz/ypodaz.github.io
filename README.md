@@ -1,6 +1,6 @@
 # Y Pod saytı
 
-Bir səhifəlik statik sayt: Vite, vanilla JS, Three.js (3D mikrofon) və GSAP (scroll animasiyası). Dillər: AZ (`/`), EN (`/en/`), RU (`/ru/`).
+Bir səhifəlik statik sayt: Vite, vanilla JS, Three.js (3D mikrofon) və GSAP (scroll animasiyası). Dillər: AZ (`/`), EN (`/en/`), RU (`/ru/`), TR (`/tr/`, Google reklamının açdığı səhifə).
 
 Dizayn mənbəyi (`design-handoff/`), biznes brifi (`CLAUDE.md`) və köhnə prototip (`arxiv/`) yalnız lokal kompüterdədir, repoya daxil deyil.
 
@@ -18,8 +18,8 @@ npm run preview    # dist/-i lokal göstərir
 
 | Nə | Harada |
 |---|---|
-| Səhifənin quruluşu (bir şablon, 3 dil) | `src/template.html` |
-| Mətnlər | `src/i18n/az.json`, `en.json`, `ru.json` |
+| Səhifənin quruluşu (bir şablon, 4 dil) | `src/template.html` |
+| Mətnlər | `src/i18n/az.json`, `en.json`, `ru.json`, `tr.json` |
 | Telefon, koordinat, Instagram endpoint, GLB yolu | `src/js/config.js` |
 | Qiymətlər | `src/js/pricing.js` (+ `tests/pricing.test.mjs`) |
 | Rənglər, ölçülər | `src/styles/tokens.css` |
@@ -30,7 +30,7 @@ npm run preview    # dist/-i lokal göstərir
 | Xidmətlər filmi: DOM, ScrollTrigger, statik versiya | `src/js/services.js` |
 | Xidmətlər səhnəsinin SVG-si | `src/assets/services-stage.svg` (`data-t-*` atributları runtime şablonudur) |
 
-`src/index.html`, `src/en/`, `src/ru/` avtomatik yaradılır (`scripts/render-pages.mjs`). Onları əl ilə dəyişmə, `template.html`-i və ya JSON-u dəyiş.
+`src/index.html`, `src/en/`, `src/ru/`, `src/tr/` avtomatik yaradılır (`scripts/render-pages.mjs`). Onları əl ilə dəyişmə, `template.html`-i və ya JSON-u dəyiş.
 
 Qiymət dəyişəndə üç yer yenilənir: `src/js/pricing.js`, testdəki gözlənilən rəqəmlər və şablondakı ilkin rəqəmlər (JS işləməyəndə görünənlər).
 

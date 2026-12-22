@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPosts, isPublished, renderBody, BLOG_LANGS } from '../scripts/render-blog.mjs';
+import { LANGS } from '../scripts/render-pages.mjs';
 import { sitemapXml } from '../scripts/seo-files.mjs';
 import { HOURLY, ONSITE_HOURLY, EDIT, REELS, TIERS, fullPrice, corpOld, corpPerHour, fmt } from '../src/js/pricing.js';
 
@@ -73,7 +74,7 @@ test('sitemap bloq URL-lərini lastmod ilə əlavə edir', () => {
   ]);
   assert.ok(xml.includes('<loc>https://example.com/blog/a/</loc>\n    <lastmod>2026-10-19</lastmod>'));
   assert.ok(xml.includes('hreflang="ru" href="https://example.com/ru/blog/b/"'));
-  assert.equal(xml.split('<url>').length - 1, 5);
+  assert.equal(xml.split('<url>').length - 1, LANGS.length + 2); // dil səhifələri + 2 yazı
 });
 
 test('RU tərcümələri: AZ ilə eyni slug, tarix və kateqoriya; AZ hərfi və qadağan ifadə yoxdur', () => {

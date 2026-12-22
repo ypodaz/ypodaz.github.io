@@ -20,6 +20,14 @@
   .nav-end .lg, .nav-call { display: inline-flex; }
   .menu-btn { display: none; }
 }
+/* Dar desktop: 4 dil düyməsi ilə bütün sıra sığsın */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-in { gap: 16px; }
+  .nav-links { gap: 14px; }
+  .nav-end { gap: 8px; }
+  .nav-end .lg a { min-width: 32px; padding: 0 6px; }
+  .nav-end .btn-sm { padding: 0 14px; }
+}
 
 /* Mobil menyu: tam ekran overlay; açıq olanda səhifə dayanır (nav.js) */
 html.menu-open { overflow: hidden; }

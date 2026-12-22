@@ -57,7 +57,7 @@
 .logo {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   font-family: var(--f-display); font-weight: 900; font-size: 18px; letter-spacing: -.02em;
-  color: var(--c-cream);
+  color: var(--c-cream); white-space: nowrap;
 }
 .logo:hover { color: var(--c-cream); }
 .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-violet); box-shadow: 0 0 10px 3px rgba(168, 85, 247, .8); }

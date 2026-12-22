@@ -7,6 +7,7 @@
 - [Azərbaycan (Azerbaijani)](https://ypodaz.github.io/): services, pricing, contact
 - [English](https://ypodaz.github.io/en/): services, pricing, contact
 - [Русский (Russian)](https://ypodaz.github.io/ru/): services, pricing, contact
+- [Türkçe (Turkish)](https://ypodaz.github.io/tr/): services, pricing, contact
 
 ## Services
 

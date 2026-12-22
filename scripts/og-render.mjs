@@ -1,6 +1,7 @@
-// Paylaşım şəkillərini çəkir: public/og/og-{az,en,ru}.jpg (1200×630) və public/apple-touch-icon.png (180×180).
+// Paylaşım şəkillərini çəkir: public/og/og-{az,en,ru,tr}.jpg (1200×630) və public/apple-touch-icon.png (180×180).
 // Mətnlər i18n-dən (hero.pill, hero.sub), mikrofon src/assets/mic-hero.webp-dən gəlir. Mətn və ya şəkil dəyişəndə yenidən işlət:
-//   node scripts/og-render.mjs
+//   node scripts/og-render.mjs        → hamısı
+//   node scripts/og-render.mjs tr     → yalnız bir dilin şəkli
 // puppeteer-core və Google Chrome lazımdır.
 import puppeteer from 'puppeteer-core';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
@@ -56,9 +57,10 @@ async function shot(html, w, h, out, type) {
   await p.screenshot({ path: out, type, ...(type === 'jpeg' ? { quality: 88 } : {}), clip: { x: 0, y: 0, width: w, height: h } });
   console.log('→', out.replace(ROOT + '/', ''));
 }
-for (const code of ['az', 'en', 'ru']) {
+const only = process.argv[2];
+for (const code of only ? [only] : ['az', 'en', 'ru', 'tr']) {
   const t = JSON.parse(readFileSync(resolve(ROOT, 'src/i18n', `${code}.json`), 'utf8'));
   await shot(card(t), 1200, 630, resolve(ROOT, `public/og/og-${code}.jpg`), 'jpeg');
 }
-await shot(icon, 180, 180, resolve(ROOT, 'public/apple-touch-icon.png'), 'png');
+if (!only) await shot(icon, 180, 180, resolve(ROOT, 'public/apple-touch-icon.png'), 'png');
 await b.close();
