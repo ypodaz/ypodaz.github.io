@@ -20,6 +20,7 @@ npm run preview    # dist/-i lokal göstərir
 |---|---|
 | Səhifənin quruluşu (bir şablon, 4 dil) | `src/template.html` |
 | Mətnlər | `src/i18n/az.json`, `en.json`, `ru.json`, `tr.json` |
+| Rezervasiya səhifəsi (`/booking/`, 4 dil; reklam bura gətirir) | `scripts/render-booking.mjs`, `src/js/booking.js`, `src/styles/booking.css`; mətnlər i18n → `booking` |
 | Telefon, koordinat, Instagram endpoint, GLB yolu | `src/js/config.js` |
 | Qiymətlər | `src/js/pricing.js` (+ `tests/pricing.test.mjs`) |
 | Rənglər, ölçülər | `src/styles/tokens.css` |

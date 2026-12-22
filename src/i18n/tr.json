@@ -190,5 +190,31 @@
   "wa_place": {
     "studio": "stüdyoda",
     "onsite": "kendi mekânımda, mobil stüdyo"
+  },
+  "booking": {
+    "title": "Bakü'de Reels çekimi: 5 hazır Reels, {P} AZN — Y Pod",
+    "description": "1 saat çekim ve kurgusu dahil 5 hazır Reels, teslim 3 iş günü. Günü ve saati seçin, WhatsApp'tan bize yazın.",
+    "h1_a": "1 saat çekim,",
+    "lead": "Bakü'de video stüdyosu. Siz konuşun; çekim, ışık, ses ve kurgu bizden.",
+    "form": "Günü ve saati seçin",
+    "service": "Hizmet",
+    "reels": "Reels Paketi",
+    "podcast": "Podcast",
+    "day": "Gün",
+    "hour": "Başlangıç saati",
+    "sum_reels": "Kurgusu dahil 5 Reels, teslim 3 iş günü",
+    "sum_podcast": "Kurgusu dahil podcast, 1 kamera, teslim 7 iş günü",
+    "msg_reels": "Reels Paketi",
+    "msg_podcast": "podcast (1 kamera, çekim ve kurgu)",
+    "msg_date": "{d} {m} {w}",
+    "msg_time": "saat {h}",
+    "note": "Gün ve saati mesajda netleştiriyoruz.",
+    "months": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+    "weekdays": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+    "pick": "Seçin",
+    "h1_reels": "5 hazır Reels",
+    "h1_podcast": "hazır podcast",
+    "trust": "Bize güveniyorlar:",
+    "phone": "+994 55 530 35 32"
   }
 }

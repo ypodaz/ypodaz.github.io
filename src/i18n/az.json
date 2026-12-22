@@ -224,5 +224,31 @@
       "ozun-cek": "Özünüz çəkin",
       "korporativ": "Korporativ"
     }
+  },
+  "booking": {
+    "title": "Bakıda Reels çəkilişi: 5 hazır Reels, {P} AZN — Y Pod",
+    "description": "1 saat çəkiliş, montajı daxil 5 hazır Reels, təhvil 3 iş günü. Günü və saatı seçin, WhatsApp-da bizə yazın.",
+    "h1_a": "1 saat çəkiliş,",
+    "lead": "Bakıda video studiyası. Siz danışın; çəkiliş, işıq, səs və montaj bizdən.",
+    "form": "Günü və saatı seçin",
+    "service": "Xidmət",
+    "reels": "Reels Paketi",
+    "podcast": "Podkast",
+    "day": "Gün",
+    "hour": "Başlama saatı",
+    "sum_reels": "Montajlı 5 Reels, təhvil 3 iş günü",
+    "sum_podcast": "Montajlı podkast, 1 kamera, təhvil 7 iş günü",
+    "msg_reels": "Reels Paketi",
+    "msg_podcast": "podkast (1 kamera, çəkiliş və montaj)",
+    "msg_date": "{d} {m}, {w}",
+    "msg_time": "saat {h}",
+    "note": "Gün və saatı yazışmada dəqiqləşdiririk.",
+    "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+    "weekdays": ["bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə", "bazar"],
+    "pick": "Seçin",
+    "h1_reels": "5 hazır Reels",
+    "h1_podcast": "hazır podkast",
+    "trust": "Bizə etibar edirlər:",
+    "phone": "055 530 35 32"
   }
 }

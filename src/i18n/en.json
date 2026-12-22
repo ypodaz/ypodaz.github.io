@@ -190,5 +190,31 @@
   "wa_place": {
     "studio": "in the studio",
     "onsite": "at my location, mobile studio"
+  },
+  "booking": {
+    "title": "Reels filming in Baku: 5 edited Reels for {P} AZN — Y Pod",
+    "description": "1 hour of filming and 5 edited Reels, delivered in 3 working days. Pick a day and time and message us on WhatsApp.",
+    "h1_a": "1 hour of filming,",
+    "lead": "Video studio in Baku. You talk; we handle camera, lighting, sound and editing.",
+    "form": "Pick a day and time",
+    "service": "Service",
+    "reels": "Reels Package",
+    "podcast": "Podcast",
+    "day": "Day",
+    "hour": "Start time",
+    "sum_reels": "5 edited Reels, delivered in 3 working days",
+    "sum_podcast": "Edited podcast, 1 camera, delivered in 7 working days",
+    "msg_reels": "Reels Package",
+    "msg_podcast": "podcast (1 camera, filming and editing)",
+    "msg_date": "{w} {d} {m}",
+    "msg_time": "at {h}",
+    "note": "We'll settle the day and time in the chat.",
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "weekdays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "pick": "Choose",
+    "h1_reels": "5 edited Reels",
+    "h1_podcast": "1 edited podcast",
+    "trust": "Trusted by",
+    "phone": "+994 55 530 35 32"
   }
 }

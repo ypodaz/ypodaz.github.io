@@ -4,12 +4,14 @@ import { renderPages } from './scripts/render-pages.mjs';
 import { sitemapXml, robotsTxt } from './scripts/seo-files.mjs';
 import { renderBlog } from './scripts/render-blog.mjs';
 import { renderLegal } from './scripts/render-legal.mjs';
+import { renderBooking } from './scripts/render-booking.mjs';
 
 // Bloq: yalnız tarixi gəlmiş yazılar (Bakı vaxtı). BLOG_DRAFTS=1 → hamısı (lokal baxış üçün).
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 const BLOG_OPTS = { siteUrl: SITE_URL, drafts: process.env.BLOG_DRAFTS === '1' };
 const blog = renderBlog(BLOG_OPTS);
 const legal = renderLegal({ siteUrl: SITE_URL });
+const booking = renderBooking({ siteUrl: SITE_URL });
 
 // Template və tərcümələr dəyişəndə dil səhifələrini yenidən yaradır
 function i18nPages() {
@@ -21,7 +23,7 @@ function i18nPages() {
       server.watcher.add(watched);
       server.watcher.on('change', file => {
         if (file.endsWith('template.html') || file.includes('/i18n/') || file.includes('/content/blog/')) {
-          try { renderBlog(BLOG_OPTS); renderPages(); } catch (e) { console.error(e.message); }
+          try { renderBlog(BLOG_OPTS); renderPages(); renderBooking({ siteUrl: SITE_URL }); } catch (e) { console.error(e.message); }
           server.ws.send({ type: 'full-reload' });
         }
       });
@@ -42,8 +44,8 @@ function lazyChunks() {
     transformIndexHtml: {
       order: 'post',
       handler(html, { bundle, filename }) {
-        // Bloq səhifələrində animasiya skripti yoxdur
-        if (!bundle || filename.includes('/blog/') || filename.includes('/privacy/') || filename.includes('/data-deletion/')) return html;
+        // Bloq, hüquqi və rezervasiya səhifələrində animasiya skripti yoxdur
+        if (!bundle || /\/(blog|privacy|data-deletion|booking)\//.test(filename)) return html;
         const chunks = Object.values(bundle).filter(c => c.type === 'chunk');
         const seen = new Set();
         const out = [];
@@ -72,7 +74,7 @@ function seoFiles() {
     apply: 'build',
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(SITE_URL) });
-      if (SITE_URL) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(SITE_URL, [...blog.urls, ...legal.urls]) });
+      if (SITE_URL) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(SITE_URL, [...blog.urls, ...legal.urls, ...booking.urls]) });
     },
   };
 }
@@ -93,7 +95,7 @@ export default defineConfig({
         en: resolve('src/en/index.html'),
         ru: resolve('src/ru/index.html'),
         tr: resolve('src/tr/index.html'),
-        ...Object.fromEntries([...blog.pages, ...legal.pages].map(p => [p.name, p.file])),
+        ...Object.fromEntries([...blog.pages, ...legal.pages, ...booking.pages].map(p => [p.name, p.file])),
       },
     },
   },
